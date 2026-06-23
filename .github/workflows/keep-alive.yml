@@ -1,0 +1,14 @@
+name: Keep Render Alive
+
+on:
+  schedule:
+    # Каждые 10 минут (минимум для cron в Actions — 5 мин)
+    - cron: '*/10 * * * *'
+  workflow_dispatch:  # Позволяет запустить вручную для теста
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Render service
+        run: curl -sf https://ai-bot-cy7q.onrender.com/ || echo "⚠️ Ping failed"
